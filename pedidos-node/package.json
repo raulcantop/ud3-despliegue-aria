@@ -1,0 +1,22 @@
+{
+  "name": "pedidos-node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch --env-file=entornos/desarrollo.env server.js",
+    "start": "node --env-file=entornos/produccion.env server.js",
+    "test": "node --test",
+    "formato": "prettier --write *.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}
