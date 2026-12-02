@@ -12,6 +12,7 @@ public class Carta {
  productos.put("Café", 1.50);
  productos.put("Tostada", 2.20);
  productos.put("Zumo", 2.50);
+ productos.put("Bocadillo", 45.00);
  }
 
  public Map<String, Double> getProductos() {
