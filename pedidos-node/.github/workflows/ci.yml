@@ -1,0 +1,45 @@
+name: CI cafetería Aria
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compilar, probar y empaquetar
+        run: mvn -B clean package
+        working-directory: carta-java
+      - name: Guardar el WAR como artefacto
+        uses: actions/upload-artifact@v7
+        with:
+          name: carta-war
+          path: carta-java/target/carta.war
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+      - name: Instalar las versiones exactas
+        run: npm ci
+        working-directory: pedidos-node
+      - name: Ejecutar las pruebas
+        run: npm test
+        working-directory: pedidos-node
+
+  entrega:
+    needs: [java, node]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Version validada y lista para desplegar"
